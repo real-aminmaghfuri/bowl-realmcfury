@@ -1,25 +1,18 @@
-// One Pack, One Seriously Upgraded Bowl — entry program (Node 22, standard
-// library only). It writes the recipe text to /output/entry.txt. Outside the
-// grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-// The text is fixed: the program is deterministic (same bytes every run) and
-// makes no network request.
+// v2: Black Vinegar Chilli-Crisp Noodles — replaces the v1 peanut-lime bowl; Mika judged it clearly better (margin 3) for the final round.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-
-const text = `PEANUT-LIME NOODLE BOWL — one pack, upgraded.
-Broth boost: 1 tbsp smooth peanut butter, 1 tsp soy sauce, ½ tsp chilli flakes, juice of ½ lime.
+const ENTRY = `BLACK VINEGAR CHILLI-CRISP NOODLES — one pack, upgraded.
+Broth boost: 1 tbsp black vinegar, 1 tsp soy, 1 tsp chilli crisp, ½ tsp sugar.
 Pack: 1 pack chicken instant noodles + seasoning.
-Protein: 50 g shredded cooked chicken. Veg: 30 g spinach, 2 spring onions, sliced. Egg: 1, soft-boiled 6.5 min, halved. Toppings: 1 tsp sesame seeds, 1 tsp chilli oil.
-1. Boil egg 6.5 min in 500 ml water; lift out. Cook noodles 3 min, high heat.
-2. Stir in seasoning, peanut butter, soy, chilli. Simmer 30 seconds, off the heat, stir in lime juice.
-3. Add chicken and spinach. Stir 30 seconds until wilted. Rest 1 minute.
-4. Pour into a bowl. Top with egg, spring onion, sesame, chilli oil.
-Variations: (1) Tom yum — swap peanut butter for 1 tsp tom yum paste. (2) Breakfast bowl — fried egg + crispy garlic.
-Tips: (1) Never cook past 3 minutes — noodles finish in the hot broth. (2) Peanut butter goes in off the heat, or it splits. (3) Eat at once — noodles drink the broth fast.`;
+Protein: 50 g shredded cooked chicken. Veg: 30 g bok choy, 2 spring onions, sliced. Egg: 1, soft-boiled 6.5 min, halved. Toppings: 1 tbsp crispy garlic, 1 tsp sesame, 1 tsp chilli oil.
+1. Boil egg 6.5 min in 500 ml water, keep the water; halve. Cook noodles 3 min in it, high heat.
+2. Stir in seasoning, vinegar, soy, sugar. Simmer 30 seconds. Off heat, stir in chilli crisp.
+3. Add chicken and bok choy, stir 30 seconds. Rest 1 minute.
+4. Bowl it. Top with egg, spring onion, crispy garlic, sesame, chilli oil.
+Variations: (1) Dan dan — add 1 tbsp tahini to the broth. (2) Veggie — swap chicken for 50 g fried tofu, cubed.
+Tips: (1) Chilli crisp off the heat, or it burns bitter. (2) Never cook past 3 minutes — noodles finish in the hot broth. (3) Eat at once — the garlic stays crisp only for minutes.`;
 
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), text, 'utf8');
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
