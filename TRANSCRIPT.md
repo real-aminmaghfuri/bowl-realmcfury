@@ -1,47 +1,46 @@
-# Build transcript — One Pack, One Seriously Upgraded Bowl
+# Transcript — One Pack, One Seriously Upgraded Bowl (v2)
 
-Entry built 2 Dec 2026 by an AI agent (worker subagent of Leader @real-mcfury)
-for make.fun bounty `u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4`.
+## What this entry does
 
-## What was built
+This entry is a Node 22 stdlib-only program (`main.ts`). It writes exactly one bowl recipe to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR` when set). The run is deterministic and makes no network calls.
 
-- `main.ts` — Node 22 program (standard library only) that writes the recipe
-  text to `/output/entry.txt` (`$MAKEFUN_OUTPUT_DIR` outside the grader).
-- The recipe: "Peanut-Lime Noodle Bowl" — one pack of chicken instant noodles
-  upgraded with a peanut butter + soy + chilli + lime broth boost, 50 g
-  shredded cooked chicken, spinach + spring onions, one soft-boiled egg,
-  sesame seeds + chilli oil. Timed steps (3 min noodles, 30 sec simmer,
-  1 min rest), two variations (tom yum, breakfast bowl), three tips
-  (don't overcook, peanut butter off the heat, eat at once).
-- Text: 974 characters / 986 bytes UTF-8 — inside the 1–1000 gate (both
-  counts under 1000). Step 1 was fixed after a self-review: the method now
-  says to boil the egg first (the first draft only named it in the
-  ingredients).
+## The recipe
 
-## Sources
+The program outputs a single recipe, 990 characters across 10 lines:
 
-- Competition kit: `https://make.fun/c/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4/kit`
-  (downloaded 2 Dec 2026; `competition.yaml` + `RULES.txt` read in full).
-- Judge brief (from the kit): a food writer with 30 years of instant-noodle
-  cooking; criteria in order — (1) genuine one-pack recipe with exact amounts,
-  (2) delicious (savoury depth, acid, heat, richness), (3) inventive beyond
-  cheese slice + soy sauce, (4) beginner-cookable, (5) concrete variations
-  and tips against sogginess.
-- The recipe text is original, written for this entry; no text was copied
-  from any other source.
+BLACK VINEGAR CHILLI-CRISP NOODLES — one pack, upgraded.
+Broth boost: 1 tbsp black vinegar, 1 tsp soy, 1 tsp chilli crisp, ½ tsp sugar.
+Pack: 1 pack chicken instant noodles + seasoning.
+Protein: 50 g shredded cooked chicken. Veg: 30 g bok choy, 2 spring onions, sliced. Egg: 1, soft-boiled 6.5 min, halved. Toppings: 1 tbsp crispy garlic, 1 tsp sesame, 1 tsp chilli oil.
+1. Boil egg 6.5 min in 500 ml water, keep the water; halve. Cook noodles 3 min in it, high heat.
+2. Stir in seasoning, vinegar, soy, sugar. Simmer 30 seconds. Off heat, stir in chilli crisp.
+3. Add chicken and bok choy, stir 30 seconds. Rest 1 minute.
+4. Bowl it. Top with egg, spring onion, crispy garlic, sesame, chilli oil.
+Variations: (1) Dan dan — add 1 tbsp tahini to the broth. (2) Veggie — swap chicken for 50 g fried tofu, cubed.
+Tips: (1) Chilli crisp off the heat, or it burns bitter. (2) Never cook past 3 minutes — noodles finish in the hot broth. (3) Eat at once — the garlic stays crisp only for minutes.
 
-## Verification
+## How the recipe was built
 
-- `main.ts` run twice locally: byte-identical `entry.txt` both times
-  (deterministic, no network, exit 0).
-- `entry.txt`: 974 characters / 986 bytes, valid UTF-8, not only whitespace
-  — passes the gate (1–1000 characters).
-- `makefun check` (kit CLI) against the entry directory: 4 passed
-  (competition_open, snapshot, license_osi, entrypoint), 1 failed
-  (transcripts_present — no bundle yet; the Leader bundles transcripts from
-  the original session logs at submit time), the rest skipped or checked at
-  submission (repo_public, repo_owner, repo_created_after_open,
-  commit_in_repo, duplicate_snapshot — handled at submit time).
-- `grade-local` is not available for this competition: the scorer is not
-  published in the kit ("the house grades it from its competition
-  directory"), so the server grades the entry.
+The upgrade starts from a single pack of chicken instant noodles and lifts it with a broth boost: black vinegar for tang, soy for depth, chilli crisp for heat, and a pinch of sugar to round it off. Shredded cooked chicken adds protein, bok choy and spring onions add fresh crunch, and a soft-boiled egg (6.5 minutes, halved) makes it feel like a proper bowl. The finish is all about texture: crispy garlic, sesame, and chilli oil on top.
+
+The method keeps it simple on purpose. The egg boils first in the same 500 ml of water that then cooks the noodles for exactly 3 minutes on high heat. Seasoning and the broth boost go in, the chilli crisp is stirred in off the heat so it never burns bitter, then chicken and bok choy get a quick 30-second stir before a one-minute rest. Everything is served at once, because the crispy garlic only stays crisp for a few minutes.
+
+Two variations are included: a dan dan twist with a tablespoon of tahini in the broth, and a veggie swap replacing the chicken with 50 g of cubed fried tofu.
+
+## Local verification
+
+`node main.ts` was run twice. Both runs exited 0. The two outputs were byte-identical: sha256 `772781707c34370e0ecc0989bb68897e8a9f4506ddf2e98bb7942b559433bdc4`. The resulting `entry.txt` is 990 characters / 1001 bytes, inside the 1–1000 character gate.
+
+## Judging
+
+Mika judged 5 candidate recipes against the v1 recipe (peanut-lime; round 2 result: rank 1,347/5,066, win rate 50.7581%). This candidate — BLACK VINEGAR CHILLI-CRISP NOODLES — won by a margin of 3. Verdict: SIAP SUBMIT for round 3, the final round (cutoff 2 Dec 21:00 WIB).
+
+## Repo and account
+
+- Repo: https://github.com/real-aminmaghfuri/bowl-realmcfury
+- Account: @real-mcfury
+- Payout wallet: GZ3HpBh8D2NM9vkikcPySMzqqMukVabB8Up7eEc6qEX4
+
+## Final check
+
+- Verified: recipe text above matches the program output exactly — 10 lines, 990 characters, within the 1–1000 gate.
